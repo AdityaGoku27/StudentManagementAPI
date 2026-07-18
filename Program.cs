@@ -9,6 +9,8 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.OpenApi.Models;
+using StudentManagementAPI1.Middleware;
+using StudentManagementAPI1.Filters;
 
 
 namespace StudentManagementAPI1
@@ -21,9 +23,13 @@ namespace StudentManagementAPI1
 
             // Add services to the container.
 
-            builder.Services.AddControllers();
+            builder.Services.AddControllers(options => 
+            {
+                options.Filters.Add<LogActionFilter>();
+            });
             builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddScoped<IStudentService, StudentService>();
+            builder.Services.AddScoped<LogActionFilter>();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
             builder.Services.AddScoped<IJwtService, JwtService>();
@@ -87,6 +93,8 @@ namespace StudentManagementAPI1
             }
 
             app.UseHttpsRedirection();
+
+            app.UseMiddleware<ExceptionMiddleware>();
 
             app.UseAuthentication();
 

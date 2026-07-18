@@ -5,6 +5,7 @@ using StudentManagementAPI1.Configuration;
 using Microsoft.Extensions.Options;
 using StudentManagementAPI1.DTOs;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Cryptography.Xml;
 
 namespace StudentManagementAPI1.Controllers;
 [ApiController]
@@ -20,11 +21,10 @@ public class StudentController : ControllerBase
         _bankSettings = bankSettings.Value;
     }
 
-    [Authorize]
     [HttpGet]
-    public ActionResult<List<StudentDto>> GetStudents()
+    public ActionResult<List<StudentDto>> GetStudents(int page = 1, int pageSize = 10)
     {
-        List<StudentDto> students = _studentService.GetStudents();
+        List<StudentDto> students = _studentService.GetStudents(page, pageSize);
 
         return Ok(students);
     }

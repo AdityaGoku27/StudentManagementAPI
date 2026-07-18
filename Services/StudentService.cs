@@ -16,11 +16,12 @@ public class StudentService : IStudentService
         _context = context;
     }
 
-    public List<StudentDto> GetStudents()
+    public List<StudentDto> GetStudents(int page, int pageSize)
     {
+
         List<StudentDto> result = new List<StudentDto>();
 
-        List<Student> students = _context.Students.ToList();
+        List<Student> students = _context.Students.Skip((page - 1) * pageSize).Take(pageSize).ToList();
 
         foreach (Student student in students)
         {

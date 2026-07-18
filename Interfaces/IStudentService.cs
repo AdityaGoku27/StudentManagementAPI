@@ -5,7 +5,7 @@ namespace StudentManagementAPI1.Interfaces;
 
 public interface IStudentService
 {
-    List<StudentDto> GetStudents();
+    List<StudentDto> GetStudents(int page, int pageSize);
     StudentDto GetStudentById(int id);
 
     StudentDto CreateStudent(CreateStudentDto studentDto);
